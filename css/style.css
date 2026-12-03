@@ -70,10 +70,16 @@ body {
     opacity: 0.4;
 }
 
+/* La descripción está escondida hasta que se pasa el mouse. Se esconde "solo a la vista"
+   (no con display: none) para que la sigan leyendo los lectores de pantalla y los buscadores */
 .service p {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
     max-width: 75%;
-    padding-top: 1.5rem;
     font-size: var(--texto);
     line-height: 1.6;
 }
@@ -88,8 +94,15 @@ body {
     opacity: 1;
 }
 
-.service:hover p {
-    display: block;
+.service:hover p,
+.service:focus p {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    padding-top: 1.5rem;
 }
 
 .clients {
@@ -126,6 +139,7 @@ body {
 }
 
 .clients-grid img {
+    width: auto;
     height: 40px;
 }
 
