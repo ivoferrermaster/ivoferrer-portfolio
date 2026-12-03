@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa del sitio para buscadores. Al agregar una página nueva, sumarla acá y actualizar <lastmod>. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+    <url>
+        <loc>https://ivoferrer-dev.com.ar/</loc>
+        <lastmod>2026-12-03</lastmod>
+        <image:image>
+            <image:loc>https://ivoferrer-dev.com.ar/assets/img/og-image.jpg</image:loc>
+        </image:image>
+    </url>
+    <url>
+        <loc>https://ivoferrer-dev.com.ar/trabajo.html</loc>
+        <lastmod>2026-12-03</lastmod>
+        <image:image>
+            <image:loc>https://ivoferrer-dev.com.ar/assets/img/webp/cap-ascanelli.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://ivoferrer-dev.com.ar/assets/img/webp/cap-montecitos.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://ivoferrer-dev.com.ar/assets/img/webp/cap-enterlab.webp</image:loc>
+        </image:image>
+        <image:image>
+            <image:loc>https://ivoferrer-dev.com.ar/assets/img/webp/cap-cpd.webp</image:loc>
+        </image:image>
+    </url>
+</urlset>

@@ -1,0 +1,39 @@
+# robots.txt · ivoferrer-dev.com.ar
+# Todo el sitio está abierto a buscadores y asistentes de IA.
+# Los bots de IA se nombran uno por uno a propósito: si algún día se restringe
+# "User-agent: *", ellos siguen teniendo acceso (un grupo propio pisa al general).
+
+User-agent: *
+Allow: /
+# Archivos internos del repositorio, no son páginas del sitio
+Disallow: /README
+Disallow: /gitconventions
+
+# --- Buscadores con IA y asistentes ---
+# OpenAI (ChatGPT)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+# Anthropic (Claude)
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Google (Gemini, AI Overviews) y Apple (Apple Intelligence)
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+# Microsoft Copilot usa Bingbot; Common Crawl alimenta a muchos modelos
+User-agent: Bingbot
+User-agent: CCBot
+# Meta, Amazon, Mistral y DuckDuckGo
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: MistralAI-User
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /README
+Disallow: /gitconventions
+
+Sitemap: https://ivoferrer-dev.com.ar/sitemap.xml

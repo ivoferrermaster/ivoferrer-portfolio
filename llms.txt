@@ -1,0 +1,40 @@
+# Ivo Ferrer
+
+> Ivo Ferrer es Creative Developer & Designer en Córdoba, Argentina. Diseña y desarrolla sitios web a medida, apps móviles, motion graphics e identidades de marca, y trabaja en remoto con clientes de Argentina y otros países.
+
+Datos clave:
+
+- Nombre: Ivo Ferrer
+- Rol: Creative Developer & Designer (diseñador y desarrollador web)
+- Ubicación: Córdoba, Argentina · trabajo remoto
+- Idioma de trabajo: español
+- Contacto: hello@ivoferrer.com
+- Sitio oficial: https://ivoferrer-dev.com.ar/
+- Experiencia: más de 2 años, más de 8 proyectos entregados, clientes en 3 países
+- Plazos: un sitio web a medida suele llevar entre 4 y 8 semanas, desde el concepto hasta la puesta en producción; los productos más complejos se planifican por fases.
+
+## Servicios
+
+- Diseño web & estrategia: análisis de mercado y usuarios, arquitectura de información e interfaces orientadas a objetivos de negocio.
+- Desarrollo web: sitios rápidos, seguros y escalables con código limpio y optimizado para SEO.
+- Apps móviles: aplicaciones nativas y multiplataforma.
+- Motion graphics: animaciones, microinteracciones y video.
+- Identidad de marca: logotipo, paleta de colores, tipografía y sistema visual.
+
+## Proyectos
+
+- [Ascanelli](https://ivoferrer-dev.com.ar/trabajo.html#ascanelli): sitio web de la empresa de maquinaria agrícola (tolvas autodescargables, sembradoras, mixers, embolsadoras), con productos, promociones y red de ventas. Diseño y desarrollo web.
+- [Montecitos Country & Golf](https://ivoferrer-dev.com.ar/trabajo.html#montecitos): sitio web del club de campo con cancha de golf de 9 hoyos en Río Tercero, Córdoba. Diseño y desarrollo web.
+- [Enterlab](https://ivoferrer-dev.com.ar/trabajo.html#enterlab): sitio web bilingüe (español e inglés) de Enterlab Tech Management, consultora de software. Diseño y desarrollo web.
+- [Centro Privado del Diagnóstico (CPD)](https://ivoferrer-dev.com.ar/trabajo.html#cpd): sitio web del centro de diagnóstico, con acceso directo para sacar turno. Diseño y desarrollo web.
+
+## Páginas
+
+- [Inicio](https://ivoferrer-dev.com.ar/): servicios, clientes, proceso de trabajo y preguntas frecuentes.
+- [Trabajo seleccionado](https://ivoferrer-dev.com.ar/trabajo.html): detalle de cada proyecto con capturas.
+
+## Preguntas frecuentes
+
+- ¿Cómo es el proceso? Empieza por entender el negocio, los usuarios y los objetivos. Incluye discovery, investigación UX, arquitectura, wireframes, UI, prototipos, desarrollo, QA y lanzamiento.
+- ¿Código a medida o Webflow? Ambos: Webflow para sitios de marketing con gestión ágil; código a medida para productos complejos, animaciones avanzadas o plataformas escalables.
+- ¿Hace MVPs? Sí, para startups y fundadores, priorizando lo esencial para validar la idea en el mercado.
