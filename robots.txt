@@ -1,0 +1,6 @@
+# robots.txt · ivoferrer-dev.com.ar
+# Todo el sitio está abierto a buscadores y asistentes de IA.
+User-agent: *
+Allow: /
+
+Sitemap: https://ivoferrer-dev.com.ar/sitemap.xml

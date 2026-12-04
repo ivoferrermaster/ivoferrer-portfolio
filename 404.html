@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página no encontrada · Ivo Ferrer</title>
+    <!-- GitHub Pages muestra esta página cuando una dirección no existe. No tiene que aparecer en Google.
+         Las rutas empiezan con "/" porque se sirve desde cualquier dirección (ej. /algo/que/no/existe) -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#000000">
+    <meta name="color-scheme" content="only light">
+    <link rel="icon" type="image/svg+xml" href="/assets/logos/logoivo.svg">
+    <link rel="stylesheet" href="/base.css">
+    <style>
+        body {
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 2rem;
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .not-found__logo {
+            width: auto;
+            height: 48px;
+            margin: 0 auto 3rem;
+        }
+
+        h1 {
+            font-size: var(--fs-h2);
+            line-height: 1.05;
+            margin-bottom: 1.25rem;
+        }
+
+        p {
+            font-size: var(--fs-lead);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .not-found__links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .not-found__links a {
+            padding: 1rem 2.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            color: var(--white);
+            font-size: var(--fs-sm);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .not-found__links a:hover,
+        .not-found__links a:focus-visible {
+            background: var(--white);
+            color: var(--black);
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <img class="not-found__logo" src="/assets/logos/logoivo.svg" width="1202" height="938" alt="Ivo Ferrer">
+        <h1>Esta página no existe</h1>
+        <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+        <p class="not-found__links">
+            <a href="/">Ir al inicio</a>
+            <a href="/trabajo.html">Ver el trabajo</a>
+        </p>
+    </main>
+</body>
+</html>
