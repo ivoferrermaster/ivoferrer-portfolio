@@ -1,10 +1,10 @@
-# Deploy automático a DonWeb (Ferozo) por FTP cada vez que se hace push a main.
-# Sube solo los archivos que cambiaron desde el último deploy (guarda el estado en el
-# servidor en .ftp-deploy-sync-state.json, que el .htaccess oculta) y borra del servidor
-# los que se borraron del repo.
+# Deploy automático a DonWeb (Ferozo) por FTPS cada vez que se hace push a main.
+# Sube el sitio a public_html con lftp (el sitio pesa ~2 MB, se sube completo en segundos) y
+# borra del servidor los archivos que se borraron del repo en ese push.
+# No toca nada más de public_html (por ejemplo .well-known, que usa el certificado SSL).
 #
 # Necesita tres secrets en GitHub (Settings → Secrets and variables → Actions):
-#   FTP_SERVER    servidor FTP de Ferozo (ej. ftp.ivoferrer-dev.com.ar)
+#   FTP_SERVER    servidor FTP, sin ftp:// (ftp.ivoferrer-dev.com.ar)
 #   FTP_USERNAME  usuario FTP
 #   FTP_PASSWORD  contraseña FTP
 # También se puede correr a mano desde la pestaña Actions ("Run workflow").
@@ -27,27 +27,45 @@ jobs:
     steps:
       - name: Bajar el código
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial completo, para saber qué archivos se borraron en el push
+
+      - name: Instalar lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
       - name: Subir a public_html por FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          # El certificado del servidor es *.ferozo.com y no coincide con el dominio:
-          # la conexión va cifrada igual, solo no se valida el nombre del certificado
-          security: loose
-          local-dir: ./
-          server-dir: public_html/
-          # Lo que NO se publica: archivos internos del repo
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.github/**
-            **/.DS_Store
-            **/.playwright-mcp/**
-            **/node_modules/**
-            README.md
-            gitconventions.md
-            CLAUDE.md
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          BEFORE: ${{ github.event.before }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+
+          # Archivos internos del repo que no se publican (regex de lftp, rutas relativas)
+          EXCLUDES="-x '^\.git' -x '^\.github/' -x '\.DS_Store\$' -x '^\.playwright-mcp/'"
+          EXCLUDES="$EXCLUDES -x '^README\.md\$' -x '^gitconventions\.md\$' -x '^CLAUDE\.md\$'"
+
+          # Archivos borrados del repo en este push: se borran también del servidor
+          RM_CMDS=""
+          if [ "$EVENT" = "push" ] && [ -n "$BEFORE" ] && ! echo "$BEFORE" | grep -qE '^0+$'; then
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              case "$f" in .git*|.github/*|README.md|gitconventions.md|CLAUDE.md) continue ;; esac
+              echo "Se borra del servidor: $f"
+              RM_CMDS="$RM_CMDS rm -f \"public_html/$f\";"
+            done < <(git diff --name-only --diff-filter=D "$BEFORE" "$GITHUB_SHA")
+          fi
+
+          # ssl:verify-certificate no: el certificado del FTP es *.ferozo.com y no coincide con
+          # el dominio. La conexión (usuario, contraseña y archivos) va cifrada igual.
+          lftp --env-password -u "$FTP_USERNAME" "$FTP_SERVER" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate no;
+            set net:max-retries 3;
+            set net:timeout 30;
+            mirror --reverse --verbose --parallel=4 $EXCLUDES ./ public_html/;
+            $RM_CMDS
+            bye"
