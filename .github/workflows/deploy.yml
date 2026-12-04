@@ -1,0 +1,53 @@
+# Deploy automático a DonWeb (Ferozo) por FTP cada vez que se hace push a main.
+# Sube solo los archivos que cambiaron desde el último deploy (guarda el estado en el
+# servidor en .ftp-deploy-sync-state.json, que el .htaccess oculta) y borra del servidor
+# los que se borraron del repo.
+#
+# Necesita tres secrets en GitHub (Settings → Secrets and variables → Actions):
+#   FTP_SERVER    servidor FTP de Ferozo (ej. ftp.ivoferrer-dev.com.ar)
+#   FTP_USERNAME  usuario FTP
+#   FTP_PASSWORD  contraseña FTP
+# También se puede correr a mano desde la pestaña Actions ("Run workflow").
+
+name: Deploy a DonWeb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Si se hacen dos push seguidos, el segundo espera a que termine el primero
+concurrency:
+  group: deploy-donweb
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v4
+
+      - name: Subir a public_html por FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          # El certificado del servidor es *.ferozo.com y no coincide con el dominio:
+          # la conexión va cifrada igual, solo no se valida el nombre del certificado
+          security: loose
+          local-dir: ./
+          server-dir: public_html/
+          # Lo que NO se publica: archivos internos del repo
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/.DS_Store
+            **/.playwright-mcp/**
+            **/node_modules/**
+            README.md
+            gitconventions.md
+            CLAUDE.md
