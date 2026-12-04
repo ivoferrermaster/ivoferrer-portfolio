@@ -722,7 +722,12 @@ body.start-anim .hero-content .role { transition-delay: 0.6s; }
 
 /* --- EXTRAVAGANT STATS --- */
 .extravagant-stats {
-    padding-bottom: 5rem;
+    padding-block: 6rem 5rem;
+    /* Mismo corte redondeado que el resto de los bloques al salir del video */
+    background: var(--white);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    margin-top: -1px;
+    position: relative;
 }
 
 .stats-list {
@@ -933,6 +938,8 @@ body.start-anim .hero-content .role { transition-delay: 0.6s; }
 .footer-col address,
 .footer-col p {
     display: block;
+    /* El email es largo: en pantallas chicas puede partirse en vez de salirse de la columna */
+    overflow-wrap: anywhere;
     font-size: var(--fs-body);
     line-height: 1.7;
     font-weight: 400;
